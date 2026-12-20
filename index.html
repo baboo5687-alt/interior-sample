@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#1D1B18" />
+<title>인테리어 무료 견적 계산기 | 포트폴리오 샘플</title>
+<meta name="description" content="평수와 스타일만 고르면 30초 만에 우리 집 인테리어 예상 견적과 공사 기간을 계산해 주는 샘플 페이지입니다." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --ivory:#F7F3EC;
+    --ivory-2:#EFE9DD;
+    --paper:#FFFFFF;
+    --charcoal:#1D1B18;
+    --charcoal-2:#2B2824;
+    --ink:#26231F;
+    --ink-2:#5C564D;
+    --muted:#8E877A;
+    --gold:#B8935A;
+    --gold-deep:#8F6C36;
+    --gold-2:#D9BE8C;
+    --gold-soft:#F3E9D7;
+    --line:#E7DFD1;
+    --line-2:#F0EAE0;
+    --err:#B94236;
+    --shadow-sm:0 1px 2px rgba(40,32,20,.05), 0 8px 20px -14px rgba(40,32,20,.28);
+    --shadow-md:0 2px 6px rgba(40,32,20,.05), 0 20px 44px -30px rgba(40,32,20,.42);
+    --font:'Pretendard Variable',Pretendard,'Noto Sans KR','Noto Sans CJK KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+    --serif:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo',serif;
+  }
+  html{margin:0;padding:0;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;padding:0;
+    font-family:var(--font);
+    color:var(--ink);
+    background:#E6DFD2;
+    background-image:radial-gradient(1100px 560px at 50% -10%, #F2ECE1 0%, #E6DFD2 60%, #DDD5C6 100%);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+    letter-spacing:-0.01em;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
+  input{font-family:inherit}
+  a{color:inherit}
+  img,svg{display:block}
+  [hidden]{display:none !important}
+
+  .page{
+    width:100%;max-width:560px;margin:0 auto;
+    background:var(--ivory);
+    min-height:100vh;min-height:100dvh;
+    display:flex;flex-direction:column;
+    position:relative;
+    box-shadow:0 0 0 1px rgba(40,32,20,.05), 0 40px 120px -60px rgba(40,32,20,.4);
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(165deg,#26221D 0%,#1C1A17 52%,#25211B 100%);
+    color:#F6F0E4;
+    padding:30px 24px 24px;
+    text-align:center;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(340px 220px at 88% -8%, rgba(217,190,140,.26), transparent 70%),
+      radial-gradient(300px 220px at 4% 108%, rgba(184,147,90,.14), transparent 70%);
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(217,190,140,.55),transparent);
+  }
+  .hero-inner{position:relative;z-index:1}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:7px 14px;border-radius:999px;
+    border:1px solid rgba(217,190,140,.45);
+    background:rgba(217,190,140,.09);
+    color:#E5CD9F;font-size:11.5px;font-weight:600;letter-spacing:.02em;
+  }
+  .badge .dot{width:5px;height:5px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 3px rgba(217,190,140,.2)}
+  .hero-title{
+    margin:16px 0 0;
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(27px,7.8vw,34px);
+    line-height:1.3;
+    letter-spacing:-0.025em;
+    color:#FBF7EF;
+    word-break:keep-all;
+  }
+  .hero-title em{font-style:normal;color:#E2C792}
+  .hero-sub{
+    margin:12px 0 0;
+    font-size:14.5px;color:#CDC3B2;letter-spacing:-0.005em;word-break:keep-all;
+  }
+  .hero-art{margin:14px auto 0;max-width:380px;color:var(--gold-2)}
+  .hero-art svg{width:100%;height:auto}
+  .hero-points{
+    list-style:none;margin:14px 0 0;padding:13px 0 0;
+    display:flex;justify-content:center;align-items:center;gap:0;
+    border-top:1px solid rgba(217,190,140,.16);
+    font-size:11.5px;color:#CBBFAC;
+  }
+  .hero-points li{display:flex;align-items:center}
+  .hero-points li + li::before{content:"";width:3px;height:3px;border-radius:50%;background:rgba(217,190,140,.55);margin:0 11px}
+
+  /* ============ SECTION HEAD ============ */
+  main{padding:4px 0 0}
+  .sec{padding:22px 20px 4px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11.5px;font-weight:700;letter-spacing:.14em;
+    color:var(--gold-deep);text-transform:uppercase;
+  }
+  .eyebrow::before{content:"";width:16px;height:1.5px;background:var(--gold)}
+  .sec-title{
+    margin:8px 0 6px;
+    font-family:var(--serif);
+    font-size:22px;font-weight:700;line-height:1.34;letter-spacing:-0.025em;
+    color:var(--charcoal);word-break:keep-all;
+  }
+  .sec-desc{margin:0;font-size:13px;color:var(--ink-2);word-break:keep-all}
+
+  /* ============ STEP CARDS ============ */
+  .step{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:15px 15px 16px;
+    margin-top:11px;
+    box-shadow:var(--shadow-sm);
+    transition:border-color .25s ease, box-shadow .25s ease;
+  }
+  .step.is-done{border-color:#E2D3B6}
+  .step-head{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+  .step-no{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--gold-soft);color:var(--gold-deep);
+    font-family:var(--serif);font-size:11.5px;font-weight:700;letter-spacing:.02em;
+  }
+  .step-head h3{margin:0;font-size:15px;font-weight:700;color:var(--charcoal);letter-spacing:-0.02em;line-height:1.3}
+  .step-head p{margin:1px 0 0;font-size:11.5px;color:var(--muted);line-height:1.4}
+  .step-check{
+    margin-left:auto;flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--line-2);color:transparent;
+    transition:background .25s ease, color .25s ease, transform .25s ease;
+  }
+  .step-check svg{width:12px;height:12px}
+  .step.is-done .step-check{background:var(--charcoal);color:var(--gold-2);transform:scale(1)}
+
+  .opts{display:grid;gap:8px}
+  .opts-3{grid-template-columns:repeat(3,1fr)}
+  .opts-4{grid-template-columns:repeat(4,1fr)}
+  .opt{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    padding:11px 4px;border-radius:13px;
+    border:1.5px solid var(--line);
+    background:#FCFAF6;
+    color:var(--charcoal-2);
+    font-size:12.5px;font-weight:600;letter-spacing:-0.02em;line-height:1.25;
+    transition:border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .12s ease;
+    word-break:keep-all;
+  }
+  .opt svg{width:22px;height:22px;color:#9C9484;transition:color .18s ease}
+  .opt:active{transform:scale(.97)}
+  .opt.on{
+    border-color:var(--gold);
+    background:#FBF4E7;
+    color:var(--charcoal);
+    box-shadow:inset 0 0 0 1px var(--gold), 0 8px 16px -12px rgba(184,147,90,.9);
+  }
+  .opt.on svg{color:var(--gold-deep)}
+
+  .grade-list{display:grid;gap:8px}
+  .grade{
+    display:flex;align-items:center;gap:11px;text-align:left;
+    padding:12px 13px;border-radius:14px;
+    border:1.5px solid var(--line);background:#FCFAF6;
+    transition:border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .12s ease;
+  }
+  .grade:active{transform:scale(.99)}
+  .grade .g-txt{flex:1;min-width:0}
+  .grade .g-name{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--charcoal);letter-spacing:-0.02em;line-height:1.3}
+  .grade .g-desc{margin-top:2px;font-size:11.5px;color:var(--muted);line-height:1.4}
+  .grade .g-rate{flex:0 0 auto;font-size:11px;font-weight:600;color:var(--gold-deep);background:var(--gold-soft);padding:3px 7px;border-radius:6px;white-space:nowrap}
+  .grade .radio{
+    flex:0 0 auto;width:20px;height:20px;border-radius:50%;
+    border:1.5px solid #CFC6B5;background:#fff;
+    display:grid;place-items:center;transition:all .18s ease;
+  }
+  .grade .radio::after{content:"";width:8px;height:8px;border-radius:50%;background:transparent;transition:background .18s ease}
+  .grade.on{border-color:var(--gold);background:#FBF4E7;box-shadow:inset 0 0 0 1px var(--gold), 0 8px 16px -12px rgba(184,147,90,.9)}
+  .grade.on .radio{border-color:var(--gold);background:var(--gold)}
+  .grade.on .radio::after{background:#fff}
+  .tag-pop{font-size:10px;font-weight:700;color:#fff;background:var(--gold-deep);padding:1px 5px;border-radius:4px;letter-spacing:0}
+
+  .scope-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .scope{
+    display:flex;align-items:center;gap:8px;text-align:left;
+    padding:12px 11px;border-radius:13px;
+    border:1.5px solid var(--line);background:#FCFAF6;
+    font-size:12.5px;font-weight:600;color:var(--charcoal-2);letter-spacing:-0.02em;line-height:1.3;
+    transition:border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .12s ease;
+    word-break:keep-all;
+  }
+  .scope.full{grid-column:1 / -1}
+  .scope:active{transform:scale(.98)}
+  .scope .sq{
+    flex:0 0 auto;width:19px;height:19px;border-radius:6px;
+    border:1.5px solid #CFC6B5;background:#fff;
+    display:grid;place-items:center;color:transparent;
+    transition:all .18s ease;
+  }
+  .scope .sq svg{width:11px;height:11px}
+  .scope .s-sub{display:block;font-size:10.5px;font-weight:500;color:var(--muted);margin-top:1px}
+  .scope.on{border-color:var(--gold);background:#FBF4E7;color:var(--charcoal);box-shadow:inset 0 0 0 1px var(--gold), 0 8px 16px -12px rgba(184,147,90,.9)}
+  .scope.on .sq{background:var(--charcoal);border-color:var(--charcoal);color:var(--gold-2)}
+
+  /* ============ RESULT CARD ============ */
+  .result{
+    position:relative;overflow:hidden;
+    margin-top:13px;border-radius:20px;
+    padding:17px 17px 15px;
+    background:linear-gradient(160deg,#2B2722 0%,#1C1A17 100%);
+    color:#F7F1E6;
+    box-shadow:0 26px 44px -30px rgba(29,27,24,.7);
+  }
+  .result::before{
+    content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(217,190,140,.22), transparent);pointer-events:none;
+  }
+  .result-inner{position:relative;z-index:1}
+  .result-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .result-label{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--gold-2)}
+  .result-live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:#B9AE9B}
+  .result-live i{width:6px;height:6px;border-radius:50%;background:#E2C792;animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+
+  .result-empty{padding:6px 0 2px}
+  .result-empty p{margin:8px 0 0;font-size:13.5px;color:#D9D0BF;line-height:1.55;word-break:keep-all}
+  .result-empty p b{color:#F3E7CF;font-weight:700}
+  .progress{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+  .progress span{height:4px;border-radius:99px;background:rgba(255,255,255,.13);transition:background .3s ease}
+  .progress span.on{background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+  .progress-label{margin-top:7px;font-size:11px;color:#A99F8E;display:flex;justify-content:space-between}
+
+  .result-price{
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 3px;
+    margin-top:7px;
+    font-size:clamp(22px,6.6vw,29px);
+    font-weight:800;letter-spacing:-0.035em;line-height:1.2;
+    color:#FCF8EF;
+    font-variant-numeric:tabular-nums;
+  }
+  .result-price .won{font-size:.5em;font-weight:600;color:#D9C49B;margin:0 1px 0 2px;letter-spacing:-0.01em}
+  .result-price .tilde{font-size:.72em;font-weight:400;color:var(--gold-2);margin:0 4px;position:relative;top:-1px}
+  .result-price.bump{animation:bump .38s ease}
+  @keyframes bump{0%{opacity:.35;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}
+  .result-period{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:12px;padding:10px 13px;border-radius:12px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(217,190,140,.2);
+    font-size:12.5px;color:#CFC5B4;
+  }
+  .result-period strong{display:inline-flex;align-items:center;gap:6px;font-size:15.5px;font-weight:700;color:#FBF6EC;letter-spacing:-0.01em;font-variant-numeric:tabular-nums}
+  .result-period strong svg{width:15px;height:15px;color:var(--gold-2)}
+  .result-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .result-chips span{
+    font-size:11px;font-weight:600;padding:5px 9px;border-radius:999px;
+    background:rgba(217,190,140,.12);border:1px solid rgba(217,190,140,.3);color:#E7D1A6;
+    letter-spacing:-0.01em;
+  }
+  .result-note{margin:12px 0 0;padding-top:10px;border-top:1px dashed rgba(255,255,255,.14);font-size:11px;color:#A79D8C;line-height:1.5}
+  .result-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}
+  .link-reset{font-size:11.5px;color:#C9B58D;text-decoration:underline;text-underline-offset:3px}
+  .result-hint{font-size:10.5px;color:#8D8474}
+
+  /* ============ APPLY FORM ============ */
+  .apply{padding:24px 20px 6px;scroll-margin-top:8px}
+  .apply-summary{
+    margin-top:12px;padding:12px 14px;border-radius:14px;
+    background:var(--paper);border:1px solid var(--line);
+    font-size:12px;color:var(--ink-2);line-height:1.55;
+  }
+  .apply-summary .sum-k{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--gold-deep);margin-bottom:4px}
+  .apply-summary .sum-line{display:block;color:var(--charcoal);font-weight:600}
+  .apply-summary .sum-price{display:block;margin-top:3px;color:var(--gold-deep);font-weight:700;font-variant-numeric:tabular-nums}
+  .apply-summary.is-empty .sum-line{color:var(--muted);font-weight:500}
+
+  .apply-form-wrap{margin-top:11px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 15px 15px;box-shadow:var(--shadow-sm)}
+  .field{margin-bottom:12px}
+  .field label{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--charcoal);margin-bottom:6px;letter-spacing:-0.01em}
+  .req{font-size:9.5px;font-weight:700;color:var(--gold-deep);background:var(--gold-soft);padding:2px 6px;border-radius:5px;letter-spacing:0}
+  .field input{
+    width:100%;padding:12px 14px;border-radius:12px;
+    border:1.5px solid var(--line);background:#FCFAF6;
+    font-size:16px;color:var(--charcoal);letter-spacing:-0.01em;
+    transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    -webkit-appearance:none;appearance:none;
+  }
+  .field input::placeholder{color:#B6AD9D}
+  .field input:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(184,147,90,.15)}
+  .field input.bad{border-color:#DDA79F;background:#FDF8F7}
+  .err{display:none;margin:5px 0 0;font-size:11.5px;color:var(--err);line-height:1.4}
+  .err.show{display:block}
+
+  .consent-box{
+    padding:11px 13px;border-radius:13px;
+    background:#FBF8F2;border:1px solid var(--line-2);
+  }
+  .consent-box .c-title{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--charcoal);display:flex;align-items:center;gap:6px}
+  .consent-box .c-title svg{width:13px;height:13px;color:var(--gold-deep)}
+  .consent-box dl{margin:0;display:grid;gap:4px}
+  .consent-box dl div{display:flex;gap:8px;font-size:11px;line-height:1.5}
+  .consent-box dt{flex:0 0 78px;color:var(--muted);font-weight:600}
+  .consent-box dd{margin:0;color:var(--ink-2);flex:1}
+
+  .check{display:flex;align-items:flex-start;gap:9px;margin-top:10px;cursor:pointer;position:relative}
+  .check input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .check .box{
+    flex:0 0 auto;width:20px;height:20px;border-radius:6px;margin-top:1px;
+    border:1.5px solid #CFC6B5;background:#fff;display:grid;place-items:center;
+    color:transparent;transition:all .18s ease;
+  }
+  .check .box svg{width:12px;height:12px}
+  .check input:checked + .box{background:var(--charcoal);border-color:var(--charcoal);color:var(--gold-2)}
+  .check input:focus-visible + .box{box-shadow:0 0 0 3px rgba(184,147,90,.25)}
+  .check .ctext{font-size:12.5px;font-weight:600;color:var(--charcoal);line-height:1.45;letter-spacing:-0.01em}
+  .check .ctext em{font-style:normal;color:var(--gold-deep);font-size:11px;font-weight:700;margin-left:2px}
+  .check.bad .box{border-color:#DDA79F}
+
+  .btn-submit{
+    width:100%;margin-top:14px;padding:15px 16px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    background:linear-gradient(135deg,#2E2A24 0%,#1C1A17 100%);
+    color:#F8EFDC;font-size:15.5px;font-weight:700;letter-spacing:-0.01em;
+    box-shadow:0 16px 28px -18px rgba(29,27,24,.75);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn-submit:active{transform:scale(.985)}
+  .btn-submit svg{width:16px;height:16px;color:var(--gold-2)}
+  .demo-note{margin:9px 0 0;font-size:11px;color:var(--muted);text-align:center;line-height:1.5}
+
+  /* ============ DONE ============ */
+  .done{
+    margin-top:11px;background:var(--paper);border:1px solid var(--line);
+    border-radius:20px;padding:22px 17px 17px;text-align:center;
+    box-shadow:var(--shadow-md);
+    animation:rise .4s ease both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .done-icon{
+    width:54px;height:54px;border-radius:50%;margin:0 auto 12px;
+    display:grid;place-items:center;
+    background:var(--gold-soft);color:var(--gold-deep);
+    box-shadow:0 0 0 6px rgba(243,233,215,.55);
+  }
+  .done-icon svg{width:24px;height:24px}
+  .done-msg{margin:0;font-size:13px;color:var(--ink-2);line-height:1.6;word-break:keep-all}
+  .done-msg strong{display:block;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--charcoal);letter-spacing:-0.02em;margin-bottom:5px}
+  .done-sum{
+    margin:16px 0 0;text-align:left;border-radius:14px;
+    background:#FBF8F2;border:1px solid var(--line-2);padding:4px 14px;
+  }
+  .done-sum .row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .done-sum .row:last-child{border-bottom:0}
+  .done-sum .k{flex:0 0 auto;font-size:11.5px;color:var(--muted);font-weight:600;padding-top:1px}
+  .done-sum .v{font-size:12.5px;color:var(--charcoal);font-weight:600;text-align:right;line-height:1.45;word-break:break-word}
+  .done-sum .v.gold{color:var(--gold-deep);font-weight:700;font-variant-numeric:tabular-nums}
+  .done-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  .btn-dark{
+    width:100%;padding:14px;border-radius:13px;
+    background:linear-gradient(135deg,#2E2A24 0%,#1C1A17 100%);
+    color:#F8EFDC;font-size:14.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+  }
+  .btn-dark svg{width:15px;height:15px;color:var(--gold-2)}
+  .btn-ghost{
+    width:100%;padding:12px;border-radius:13px;
+    border:1.5px solid var(--line);background:#FCFAF6;
+    color:var(--charcoal-2);font-size:13.5px;font-weight:600;
+  }
+
+  /* ============ FOOTER ============ */
+  .foot{
+    margin-top:24px;
+    background:linear-gradient(170deg,#24211C 0%,#1A1815 100%);
+    color:#B9AE9D;
+    padding:24px 22px 28px;
+    text-align:center;
+    position:relative;
+  }
+  .foot::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(217,190,140,.5),transparent)}
+  .foot-brand{font-family:var(--serif);font-size:17px;font-weight:700;color:#F4EBD9;letter-spacing:-0.02em}
+  .foot-brand span{display:block;margin-top:3px;font-family:var(--font);font-size:11px;font-weight:600;color:var(--gold-2);letter-spacing:.02em}
+  .foot-info{margin:14px 0 0;font-size:11.5px;line-height:1.95;color:#B4A996}
+  .foot-info b{color:#D8C7A4;font-weight:600}
+  .foot-info .ig{color:var(--gold-2);font-weight:600}
+  .foot-line{height:1px;margin:14px auto 12px;max-width:220px;background:linear-gradient(90deg,transparent,rgba(217,190,140,.3),transparent)}
+  .foot-copy{margin:0;font-size:10.5px;color:#847B6D;line-height:1.6}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+  @media (max-width:359px){
+    .opts-4{gap:6px}
+    .opt{font-size:11.5px;padding:10px 2px}
+    .sec,.apply{padding-left:16px;padding-right:16px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="badge"><span class="dot"></span>포트폴리오 샘플 · 인테리어 / 리모델링</span>
+      <h1 class="hero-title">“30초 만에 확인하는<br><em>우리 집 인테리어</em><br>예상 견적”</h1>
+      <p class="hero-sub">평수·스타일만 고르면 바로 계산해 드려요</p>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 112 H392" stroke="currentColor" stroke-width="1" opacity=".35"/>
+          <!-- arch window -->
+          <path d="M52 112 V56 A40 40 0 0 1 132 56 V112" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M60 112 V57 A32 32 0 0 1 124 57 V112" stroke="currentColor" stroke-width="1" opacity=".5"/>
+          <path d="M92 25 V112 M60 74 H124" stroke="currentColor" stroke-width="1" opacity=".45"/>
+          <path d="M45 32 C52 52 43 80 49 112 M139 32 C132 52 141 80 135 112" stroke="currentColor" stroke-width="1" opacity=".5"/>
+          <!-- pendant lamp -->
+          <path d="M214 6 V38" stroke="currentColor" stroke-width="1" opacity=".6"/>
+          <path d="M198 56 C198 45 204 38 214 38 C224 38 230 45 230 56 Z" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M214 62 V67" stroke="currentColor" stroke-width="1.8" opacity=".8"/>
+          <!-- sofa -->
+          <path d="M158 112 V94 C158 87 163 83 170 83 H258 C265 83 270 87 270 94 V112" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M158 101 H270" stroke="currentColor" stroke-width="1" opacity=".5"/>
+          <rect x="176" y="89" width="30" height="11" rx="4" stroke="currentColor" stroke-width="1" opacity=".55"/>
+          <rect x="224" y="89" width="30" height="11" rx="4" stroke="currentColor" stroke-width="1" opacity=".55"/>
+          <!-- coffee table -->
+          <path d="M192 106 H240 M201 106 V112 M231 106 V112" stroke="currentColor" stroke-width="1" opacity=".6"/>
+          <!-- plant -->
+          <path d="M322 112 V82" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M307 82 C307 71 315 63 322 63 C329 63 337 71 337 82 Z" stroke="currentColor" stroke-width="1.2"/>
+          <!-- frame -->
+          <rect x="286" y="30" width="28" height="21" rx="2" stroke="currentColor" stroke-width="1" opacity=".5"/>
+          <!-- sparkle -->
+          <path d="M366 44 l2.2 5.6 5.6 2.2 -5.6 2.2 -2.2 5.6 -2.2 -5.6 -5.6 -2.2 5.6 -2.2z" fill="currentColor" opacity=".55"/>
+        </svg>
+      </div>
+
+      <ul class="hero-points">
+        <li>무료 방문 실측</li>
+        <li>30초 예상 견적</li>
+        <li>계약 강요 없음</li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= CALCULATOR ================= -->
+    <section class="sec" id="calc">
+      <span class="eyebrow">30초 견적 계산기</span>
+      <h2 class="sec-title">우리 집 예상 견적 계산하기</h2>
+      <p class="sec-desc">아래 4가지만 선택하면 예상 견적과 공사 기간을 바로 계산해 드려요.</p>
+
+      <!-- STEP 1 -->
+      <div class="step" data-step="1">
+        <div class="step-head">
+          <span class="step-no">01</span>
+          <div><h3>공간 유형</h3><p>시공할 공간을 선택해 주세요</p></div>
+          <span class="step-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        </div>
+        <div class="opts opts-3" role="group" aria-label="공간 유형">
+          <button type="button" class="opt" data-group="space" data-value="아파트" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 21V5.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V21"/><path d="M15 10h3a1 1 0 0 1 1 1v10"/><path d="M3 21h18"/><path d="M8.5 8h2M8.5 11.5h2M8.5 15h2"/></svg>
+            <span>아파트</span>
+          </button>
+          <button type="button" class="opt" data-group="space" data-value="빌라·주택" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/></svg>
+            <span>빌라·주택</span>
+          </button>
+          <button type="button" class="opt" data-group="space" data-value="상가·오피스" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h16l-1-4H5L4 9z"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/><path d="M4 9c0 1.1.9 2 2 2s2-.9 2-2c0 1.1.9 2 2 2s2-.9 2-2c0 1.1.9 2 2 2s2-.9 2-2c0 1.1.9 2 2 2s2-.9 2-2"/></svg>
+            <span>상가·오피스</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step" data-step="2">
+        <div class="step-head">
+          <span class="step-no">02</span>
+          <div><h3>평수 선택</h3><p>실제 시공 면적과 가장 가까운 평수를 골라 주세요</p></div>
+          <span class="step-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        </div>
+        <div class="opts opts-4" role="group" aria-label="평수 선택">
+          <button type="button" class="opt" data-group="size" data-value="10평대" aria-pressed="false"><span>10평대</span></button>
+          <button type="button" class="opt" data-group="size" data-value="20평대" aria-pressed="false"><span>20평대</span></button>
+          <button type="button" class="opt" data-group="size" data-value="30평대" aria-pressed="false"><span>30평대</span></button>
+          <button type="button" class="opt" data-group="size" data-value="40평대+" aria-pressed="false"><span>40평대+</span></button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step" data-step="3">
+        <div class="step-head">
+          <span class="step-no">03</span>
+          <div><h3>시공 등급</h3><p>원하시는 분위기와 예산대에 맞게 골라 주세요</p></div>
+          <span class="step-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        </div>
+        <div class="grade-list" role="group" aria-label="시공 등급">
+          <button type="button" class="grade" data-group="grade" data-value="실속형 (가성비)" aria-pressed="false">
+            <span class="g-txt">
+              <span class="g-name">실속형 (가성비)</span>
+              <span class="g-desc">합리적인 자재로 알뜰하고 깔끔하게</span>
+            </span>
+            <span class="g-rate">평당 95만~</span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="grade" data-group="grade" data-value="모던 스탠다드 (인기)" aria-pressed="false">
+            <span class="g-txt">
+              <span class="g-name">모던 스탠다드 (인기)</span>
+              <span class="g-desc">가장 많이 선택하는 균형 잡힌 시공</span>
+            </span>
+            <span class="g-rate">평당 125만~</span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="grade" data-group="grade" data-value="하이엔드 프리미엄" aria-pressed="false">
+            <span class="g-txt">
+              <span class="g-name">하이엔드 프리미엄</span>
+              <span class="g-desc">수입 자재·디테일까지 높은 완성도</span>
+            </span>
+            <span class="g-rate">평당 195만~</span>
+            <span class="radio" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step" data-step="4">
+        <div class="step-head">
+          <span class="step-no">04</span>
+          <div><h3>시공 범위 <span style="font-weight:500;color:var(--muted);font-size:12px">(복수 선택)</span></h3><p>원하시는 범위를 모두 선택해 주세요</p></div>
+          <span class="step-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        </div>
+        <div class="scope-grid" role="group" aria-label="시공 범위 (복수 선택)">
+          <button type="button" class="scope full" data-group="scope" data-value="전체 리모델링" aria-pressed="false">
+            <span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            <span>전체 리모델링<span class="s-sub">설계부터 마감까지 한 번에</span></span>
+          </button>
+          <button type="button" class="scope" data-group="scope" data-value="주방·욕실" aria-pressed="false">
+            <span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            <span>주방·욕실</span>
+          </button>
+          <button type="button" class="scope" data-group="scope" data-value="바닥·도배" aria-pressed="false">
+            <span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            <span>바닥·도배</span>
+          </button>
+          <button type="button" class="scope" data-group="scope" data-value="샷시·단열" aria-pressed="false">
+            <span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+            <span>샷시·단열</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div class="result" id="result" aria-live="polite">
+        <div class="result-inner">
+          <div class="result-top">
+            <span class="result-label">예상 견적</span>
+            <span class="result-live" id="resultLive" hidden><i></i>실시간 계산</span>
+          </div>
+
+          <div class="result-empty" id="resultEmpty">
+            <p>4가지 항목을 모두 선택하면<br><b>예상 견적과 공사 기간</b>이 바로 표시됩니다.</p>
+            <div class="progress" id="progressBars">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="progress-label"><span id="progressText">0 / 4 단계 선택</span><span>30초면 충분해요</span></div>
+          </div>
+
+          <div class="result-body" id="resultBody" hidden>
+            <div class="result-price" id="priceLine">
+              <span id="priceLow">0</span><span class="won">만 원</span><span class="tilde">~</span><span id="priceHigh">0</span><span class="won">만 원</span>
+            </div>
+            <div class="result-period">
+              <span>예상 공사 기간</span>
+              <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span id="periodText">3~4주</span></strong>
+            </div>
+            <div class="result-chips" id="resultChips"></div>
+            <p class="result-note">※ 예시 견적이며 현장 실측 후 확정됩니다.</p>
+            <div class="result-foot">
+              <button type="button" class="link-reset" id="btnReset">조건 다시 선택</button>
+              <span class="result-hint">아래에서 무료 실측 신청까지 이어서 하실 수 있어요</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APPLY ================= -->
+    <section class="apply" id="apply">
+      <span class="eyebrow">무료 방문 실측 신청</span>
+      <h2 class="sec-title">우리 집에 맞는 정확한 견적을<br>무료로 받아보세요</h2>
+      <p class="sec-desc">정보를 남겨 주시면 담당자가 일정을 조율해 방문 실측을 도와드려요.</p>
+
+      <div class="apply-summary is-empty" id="applySummary">
+        <span class="sum-k">선택 조건</span>
+        <span class="sum-line" id="sumLine">위 견적 계산기에서 조건을 선택하면 여기에 정리돼요.</span>
+        <span class="sum-price" id="sumPrice" hidden></span>
+      </div>
+
+      <div class="apply-form-wrap" id="formWrap">
+        <form id="applyForm" novalidate>
+          <div class="field">
+            <label for="inName">이름 <span class="req">필수</span></label>
+            <input id="inName" name="name" type="text" placeholder="성함을 입력해 주세요" autocomplete="name" maxlength="20" />
+            <p class="err" id="errName"></p>
+          </div>
+          <div class="field">
+            <label for="inPhone">연락처 <span class="req">필수</span></label>
+            <input id="inPhone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" />
+            <p class="err" id="errPhone"></p>
+          </div>
+          <div class="field">
+            <label for="inArea">지역 / 단지명 <span class="req">필수</span></label>
+            <input id="inArea" name="area" type="text" placeholder="예: ○○시 ○○구 ○○아파트" maxlength="40" />
+            <p class="err" id="errArea"></p>
+          </div>
+
+          <div class="consent-box">
+            <p class="c-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.9-7 9.5-4.1-1.6-7-5.1-7-9.5V6l7-3z"/></svg>개인정보 수집·이용 안내</p>
+            <dl>
+              <div><dt>수집·이용 목적</dt><dd>무료 방문 실측 신청 접수 및 견적 상담 안내</dd></div>
+              <div><dt>수집 항목</dt><dd>이름, 연락처, 지역/단지명</dd></div>
+              <div><dt>보유·이용 기간</dt><dd>상담 완료 후 3개월 이내 파기</dd></div>
+              <div><dt>동의 거부 권리</dt><dd>동의를 거부할 수 있으며, 이 경우 신청이 제한됩니다.</dd></div>
+            </dl>
+            <label class="check" id="agreeLabel" for="inAgree">
+              <input type="checkbox" id="inAgree" name="agree" />
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+              <span class="ctext">위 개인정보 수집·이용에 동의합니다. <em>(필수)</em></span>
+            </label>
+            <p class="err" id="errAgree"></p>
+          </div>
+
+          <button class="btn-submit" type="submit">
+            무료 방문 실측 신청하기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="demo-note">샘플 페이지입니다. 실제 외부 전송 없이 체험용으로만 동작해요.</p>
+        </form>
+      </div>
+
+      <!-- DONE -->
+      <div class="done" id="done" hidden>
+        <div class="done-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+        </div>
+        <p class="done-msg"><strong>샘플 체험 완료!</strong> 실제 납품 시 고객님 전용 구글 시트로 즉시 자동 저장됩니다.</p>
+        <div class="done-sum" id="doneSum"></div>
+        <div class="done-actions">
+          <button type="button" class="btn-dark" id="btnRecalc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg>
+            다른 조건으로 다시 계산하기
+          </button>
+          <button type="button" class="btn-ghost" id="btnAgain">처음부터 다시 체험하기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="foot">
+    <div class="foot-brand">○○ 인테리어 스튜디오<span>(포트폴리오 샘플)</span></div>
+    <p class="foot-info">
+      <b>상호:</b> ○○ 인테리어 스튜디오 (샘플 페이지)<br>
+      <b>주소:</b> ○○시 ○○구 ○○로 00<br>
+      <b>제작 문의:</b> 인스타그램 <span class="ig">@koala.9070532</span>
+    </p>
+    <div class="foot-line"></div>
+    <p class="foot-copy">○○ 인테리어 스튜디오 (포트폴리오 샘플) · 제작 문의: 인스타그램 @koala.9070532<br>본 페이지는 포트폴리오용 샘플이며 실제 시공·계약과 무관합니다. © ○○ Interior Studio</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= 견적 계산 설정 ================= */
+  var CFG = {
+    space: {
+      "아파트":       { cost: 1.00, weeks: 1.00 },
+      "빌라·주택":    { cost: 1.06, weeks: 1.08 },
+      "상가·오피스":  { cost: 1.12, weeks: 1.12 }
+    },
+    size: {
+      "10평대": { pyeong: 13, weeks: 0.78 },
+      "20평대": { pyeong: 24, weeks: 1.00 },
+      "30평대": { pyeong: 33, weeks: 1.30 },
+      "40평대+": { pyeong: 48, weeks: 1.65 }
+    },
+    grade: {
+      "실속형 (가성비)":   { rate: 95,  weeks: 0.90 },
+      "모던 스탠다드 (인기)": { rate: 125, weeks: 1.00 },
+      "하이엔드 프리미엄":  { rate: 195, weeks: 1.22 }
+    },
+    scope: {
+      "전체 리모델링": { cost: 1.00, weeks: 3.50 },
+      "주방·욕실":    { cost: 0.38, weeks: 2.00 },
+      "바닥·도배":    { cost: 0.22, weeks: 1.50 },
+      "샷시·단열":    { cost: 0.26, weeks: 1.80 }
+    }
+  };
+  var SCOPE_ALL = "전체 리모델링";
+  var SCOPE_ORDER = ["전체 리모델링","주방·욕실","바닥·도배","샷시·단열"];
+
+  var state = { space: null, size: null, grade: null, scope: [] };
+
+  var $ = function(sel, root){ return (root||document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); };
+
+  var resultEmpty = $("#resultEmpty");
+  var resultBody  = $("#resultBody");
+  var resultLive  = $("#resultLive");
+  var priceLowEl  = $("#priceLow");
+  var priceHighEl = $("#priceHigh");
+  var priceLine   = $("#priceLine");
+  var periodText  = $("#periodText");
+  var resultChips = $("#resultChips");
+  var progressBars= $$("#progressBars span");
+  var progressText= $("#progressText");
+  var applySummary= $("#applySummary");
+  var sumLine     = $("#sumLine");
+  var sumPrice    = $("#sumPrice");
+
+  var lastEstimate = null;
+  var lastAnim = { low: 0, high: 0 };
+  var animFrame = null;
+
+  function num(v){ return Math.round(v).toLocaleString("ko-KR"); }
+
+  function compute(){
+    if(!state.space || !state.size || !state.grade || state.scope.length === 0) return null;
+    var sp = CFG.space[state.space];
+    var sz = CFG.size[state.size];
+    var gr = CFG.grade[state.grade];
+
+    var isAll = state.scope.indexOf(SCOPE_ALL) !== -1;
+    var costFactor = 0, weekBase = 0, i, sc;
+    for(i = 0; i < state.scope.length; i++){
+      sc = CFG.scope[state.scope[i]];
+      if(!sc) continue;
+      costFactor += sc.cost;
+      weekBase += sc.weeks;
+    }
+    if(isAll){ costFactor = 1.00; weekBase = CFG.scope[SCOPE_ALL].weeks; }
+    else { weekBase = weekBase * 0.85; }
+    if(costFactor > 1) costFactor = 1;
+
+    var center = sz.pyeong * gr.rate * sp.cost * costFactor;  // 만원
+    var low  = Math.floor(center * 0.90 / 100) * 100;
+    var high = Math.ceil(center * 1.10 / 100) * 100;
+    if(low < 100) low = 100;
+    if(high <= low) high = low + 100;
+
+    var wc = weekBase * sz.weeks * gr.weeks * sp.weeks;
+    var wLow  = Math.max(1, Math.round(wc * 0.85));
+    var wHigh = Math.round(wc * 1.15);
+    if(wHigh <= wLow) wHigh = wLow + 1;
+
+    return { low: low, high: high, wLow: wLow, wHigh: wHigh };
+  }
+
+  function animatePrices(toLow, toHigh){
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(reduce || toLow === 0){
+      lastAnim.low = toLow; lastAnim.high = toHigh;
+      priceLowEl.textContent = num(toLow);
+      priceHighEl.textContent = num(toHigh);
+      return;
+    }
+    var fromLow = lastAnim.low, fromHigh = lastAnim.high;
+    var start = null, dur = 420;
+    if(animFrame) cancelAnimationFrame(animFrame);
+    priceLine.classList.remove("bump");
+    void priceLine.offsetWidth;
+    priceLine.classList.add("bump");
+
+    function step(ts){
+      if(start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      var cl = Math.round(fromLow + (toLow - fromLow) * e);
+      var ch = Math.round(fromHigh + (toHigh - fromHigh) * e);
+      lastAnim.low = cl; lastAnim.high = ch;
+      priceLowEl.textContent = num(cl);
+      priceHighEl.textContent = num(ch);
+      if(p < 1) animFrame = requestAnimationFrame(step);
+      else { lastAnim.low = toLow; lastAnim.high = toHigh; animFrame = null; }
+    }
+    animFrame = requestAnimationFrame(step);
+  }
+
+  function render(animate){
+    /* 버튼 상태 반영 */
+    $$(".opt, .grade, .scope").forEach(function(btn){
+      var g = btn.getAttribute("data-group");
+      var v = btn.getAttribute("data-value");
+      var on;
+      if(g === "scope") on = state.scope.indexOf(v) !== -1;
+      else on = state[g] === v;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+
+    /* 단계 완료 표시 */
+    var doneMap = {
+      1: !!state.space,
+      2: !!state.size,
+      3: !!state.grade,
+      4: state.scope.length > 0
+    };
+    [1,2,3,4].forEach(function(n){
+      var card = $('.step[data-step="' + n + '"]');
+      if(card) card.classList.toggle("is-done", doneMap[n]);
+      if(progressBars[n-1]) progressBars[n-1].classList.toggle("on", doneMap[n]);
+    });
+    var cnt = (doneMap[1]?1:0) + (doneMap[2]?1:0) + (doneMap[3]?1:0) + (doneMap[4]?1:0);
+    if(progressText) progressText.textContent = cnt + " / 4 단계 선택";
+
+    var est = compute();
+    lastEstimate = est;
+
+    if(est){
+      resultEmpty.hidden = true;
+      resultBody.hidden = false;
+      resultLive.hidden = false;
+      periodText.textContent = est.wLow + "~" + est.wHigh + "주";
+      resultChips.innerHTML = "";
+      var items = [state.space, state.size, state.grade].concat(state.scope);
+      items.forEach(function(t){
+        var s = document.createElement("span");
+        s.textContent = t;
+        resultChips.appendChild(s);
+      });
+      if(animate) animatePrices(est.low, est.high);
+      else { lastAnim.low = est.low; lastAnim.high = est.high; priceLowEl.textContent = num(est.low); priceHighEl.textContent = num(est.high); }
+    } else {
+      resultEmpty.hidden = false;
+      resultBody.hidden = true;
+      resultLive.hidden = true;
+    }
+
+    /* 신청 폼 요약 */
+    if(est){
+      applySummary.classList.remove("is-empty");
+      sumLine.textContent = [state.space, state.size, state.grade].concat(state.scope).join(" · ");
+      sumPrice.hidden = false;
+      sumPrice.textContent = "예상 " + num(est.low) + "만 원 ~ " + num(est.high) + "만 원 · 공사 기간 " + est.wLow + "~" + est.wHigh + "주";
+    } else {
+      applySummary.classList.add("is-empty");
+      sumLine.textContent = "위 견적 계산기에서 조건을 선택하면 여기에 정리돼요.";
+      sumPrice.hidden = true;
+      sumPrice.textContent = "";
+    }
+  }
+
+  /* ================= 선택 이벤트 ================= */
+  $$(".opt, .grade").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var g = btn.getAttribute("data-group");
+      var v = btn.getAttribute("data-value");
+      state[g] = (state[g] === v) ? null : v;
+      render(true);
+    });
+  });
+
+  $$(".scope").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var v = btn.getAttribute("data-value");
+      var idx = state.scope.indexOf(v);
+      if(v === SCOPE_ALL){
+        state.scope = (idx === -1) ? [SCOPE_ALL] : [];
+      } else {
+        if(idx === -1){
+          state.scope = state.scope.filter(function(x){ return x !== SCOPE_ALL; });
+          state.scope.push(v);
+        } else {
+          state.scope.splice(idx, 1);
+        }
+        state.scope.sort(function(a,b){ return SCOPE_ORDER.indexOf(a) - SCOPE_ORDER.indexOf(b); });
+      }
+      render(true);
+    });
+  });
+
+  $("#btnReset").addEventListener("click", function(){
+    state = { space: null, size: null, grade: null, scope: [] };
+    render(false);
+    var el = $("#calc");
+    if(el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 8, behavior: "smooth" });
+  });
+
+  /* ================= 신청 폼 (데모) ================= */
+  var inName = $("#inName"), inPhone = $("#inPhone"), inArea = $("#inArea"), inAgree = $("#inAgree");
+  var errName = $("#errName"), errPhone = $("#errPhone"), errArea = $("#errArea"), errAgree = $("#errAgree");
+  var agreeLabel = $("#agreeLabel");
+
+  function setErr(input, errEl, msg){
+    if(msg){
+      errEl.textContent = msg;
+      errEl.classList.add("show");
+      if(input) input.classList.add("bad");
+      if(input === inAgree) agreeLabel.classList.add("bad");
+    } else {
+      errEl.textContent = "";
+      errEl.classList.remove("show");
+      if(input) input.classList.remove("bad");
+      if(input === inAgree) agreeLabel.classList.remove("bad");
+    }
+  }
+
+  function formatPhone(v){
+    var d = v.replace(/\D/g, "").slice(0, 11);
+    if(d.length < 4) return d;
+    if(d.length < 8) return d.slice(0,3) + "-" + d.slice(3);
+    if(d.length < 11) return d.slice(0,3) + "-" + d.slice(3,6) + "-" + d.slice(6);
+    return d.slice(0,3) + "-" + d.slice(3,7) + "-" + d.slice(7);
+  }
+
+  inPhone.addEventListener("input", function(){
+    var pos = inPhone.selectionStart;
+    var before = inPhone.value;
+    inPhone.value = formatPhone(before);
+    if(pos !== null && before.length === inPhone.value.length){
+      try { inPhone.setSelectionRange(pos, pos); } catch(e){}
+    }
+    if(errPhone.classList.contains("show")) setErr(inPhone, errPhone, "");
+  });
+  inName.addEventListener("input", function(){ if(errName.classList.contains("show")) setErr(inName, errName, ""); });
+  inArea.addEventListener("input", function(){ if(errArea.classList.contains("show")) setErr(inArea, errArea, ""); });
+  inAgree.addEventListener("change", function(){ if(errAgree.classList.contains("show") && inAgree.checked) setErr(inAgree, errAgree, ""); });
+
+  function addRow(dl, k, v, cls){
+    var row = document.createElement("div");
+    row.className = "row";
+    var kEl = document.createElement("span");
+    kEl.className = "k";
+    kEl.textContent = k;
+    var vEl = document.createElement("span");
+    vEl.className = "v" + (cls ? " " + cls : "");
+    vEl.textContent = v;
+    row.appendChild(kEl);
+    row.appendChild(vEl);
+    dl.appendChild(row);
+  }
+
+  $("#applyForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var ok = true;
+    var name = inName.value.trim();
+    var phone = inPhone.value.trim();
+    var area = inArea.value.trim();
+    var phoneDigits = phone.replace(/\D/g, "");
+
+    if(!name){ setErr(inName, errName, "성함을 입력해 주세요."); ok = false; }
+    else setErr(inName, errName, "");
+
+    if(!/^01[016789]\d{7,8}$/.test(phoneDigits)){ setErr(inPhone, errPhone, "연락처를 정확히 입력해 주세요. (예: 010-0000-0000)"); ok = false; }
+    else setErr(inPhone, errPhone, "");
+
+    if(!area){ setErr(inArea, errArea, "지역 또는 단지명을 입력해 주세요."); ok = false; }
+    else setErr(inArea, errArea, "");
+
+    if(!inAgree.checked){ setErr(inAgree, errAgree, "개인정보 수집·이용에 동의해 주세요."); ok = false; }
+    else setErr(inAgree, errAgree, "");
+
+    if(!ok){
+      var firstBad = $("#applyForm .bad");
+      if(firstBad && firstBad.scrollIntoView) firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    var est = lastEstimate;
+    var dl = $("#doneSum");
+    dl.innerHTML = "";
+    addRow(dl, "신청자", name);
+    addRow(dl, "연락처", inPhone.value);
+    addRow(dl, "지역 / 단지명", area);
+    if(est){
+      addRow(dl, "선택 조건", [state.space, state.size, state.grade].concat(state.scope).join(" · "));
+      addRow(dl, "예상 견적", num(est.low) + "만 원 ~ " + num(est.high) + "만 원", "gold");
+      addRow(dl, "예상 공사 기간", est.wLow + "~" + est.wHigh + "주", "gold");
+    } else {
+      addRow(dl, "선택 조건", "미선택 (견적 계산기에서 조건을 선택할 수 있어요)");
+    }
+    addRow(dl, "접수 방식", "데모 모드 (외부 전송 없음)");
+
+    $("#formWrap").hidden = true;
+    applySummary.hidden = true;
+    $("#done").hidden = false;
+    var doneEl = $("#done");
+    window.scrollTo({ top: doneEl.getBoundingClientRect().top + window.pageYOffset - 16, behavior: "smooth" });
+  });
+
+  $("#btnRecalc").addEventListener("click", function(){
+    var el = $("#calc");
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 8, behavior: "smooth" });
+  });
+
+  $("#btnAgain").addEventListener("click", function(){
+    $("#applyForm").reset();
+    setErr(inName, errName, ""); setErr(inPhone, errPhone, ""); setErr(inArea, errArea, ""); setErr(inAgree, errAgree, "");
+    $("#done").hidden = true;
+    $("#formWrap").hidden = false;
+    applySummary.hidden = false;
+    var el = $("#apply");
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 8, behavior: "smooth" });
+  });
+
+  /* 초기 렌더 */
+  render(false);
+})();
+</script>
+</body>
+</html>
